@@ -1,3 +1,6 @@
+
+import java.util.HashSet;
+
 public class FindDuplicates {
   public static void main(String[] args) {
 
@@ -6,17 +9,19 @@ public class FindDuplicates {
   }
 
   public static void findDuplicates(int arr[]) {
-    int duplicates = 0;
-    for (int i = 0; i < arr.length; i++) {
-      for (int j = i + 1; j < arr.length; j++) {
-        if (arr[i] == arr[j]) {
-          System.out.println("Duplicate Element is: " + arr[i]);
-        }
+
+    HashSet<Integer> set = new HashSet<>();
+    HashSet<Integer> printed = new HashSet<>();
+
+    for (int i = 0; i < arr.length - 1; i++) {
+
+      if (!set.add(arr[i])) {  // if already in seen → duplicate
+        printed.add(arr[i]);
       }
 
     }
-
-
+    System.out.println(printed);
   }
 
+  // One loop only → O(n)
 }
